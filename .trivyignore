@@ -1,2 +1,10 @@
-# Image vulnerabilities accepted on purpose. Every entry needs a reason and,
-# where possible, an expiry: `CVE-XXXX-YYYY exp:2027-01-31` followed by a comment.
+# Image vulnerabilities accepted on purpose. Every entry needs a reason and an
+# expiry (exp:YYYY-MM-DD); after the expiry the CVE fails the scan again.
+
+# Spring Framework 6.2.19 (Spring Boot 3.5.16) in ui, cart and orders. The only
+# fixed release is Spring Framework 7.0.9, which requires the Spring Boot 4
+# migration tracked as a follow-up. Exposure: ui is the only public service and
+# sits behind the ALB (and WAF in production); cart and orders are internal.
+CVE-2026-47884 exp:2027-01-31
+CVE-2026-47890 exp:2027-01-31
+CVE-2026-47892 exp:2027-01-31
