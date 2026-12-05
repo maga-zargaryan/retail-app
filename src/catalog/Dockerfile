@@ -70,4 +70,6 @@ COPY ./ATTRIBUTION.md ./LICENSES.md
 
 ENV GIN_MODE=release
 
+EXPOSE 8080
+
 ENTRYPOINT ["/app/main"]

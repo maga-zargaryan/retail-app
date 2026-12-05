@@ -1,0 +1,2 @@
+# Image vulnerabilities accepted on purpose. Every entry needs a reason and,
+# where possible, an expiry: `CVE-XXXX-YYYY exp:2027-01-31` followed by a comment.
