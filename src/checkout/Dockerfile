@@ -47,4 +47,6 @@ USER appuser
 COPY --chown=appuser:appuser --from=build /usr/src/app/node_modules ./node_modules
 COPY --chown=appuser:appuser --from=build /usr/src/app/dist ./dist
 
+EXPOSE 8080
+
 ENTRYPOINT [ "node", "dist/main.js" ]
