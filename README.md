@@ -10,6 +10,11 @@ repositories, one per layer.
 Based on the [AWS Containers Retail Sample](https://github.com/aws-containers/retail-store-sample-app)
 (MIT-0); see [LICENSE](LICENSE) and each service's `ATTRIBUTION.md`.
 
+## Documentation
+
+Full project documentation is in [docs/](docs/README.md): architecture, delivery,
+security, operations, troubleshooting and design decisions.
+
 ## Services
 
 | Service | Language | Data store on AWS | Role |
@@ -17,7 +22,7 @@ Based on the [AWS Containers Retail Sample](https://github.com/aws-containers/re
 | [ui](src/ui) | Java 21 (Spring Boot) | none | Storefront; the only public entry point |
 | [catalog](src/catalog) | Go | RDS MySQL | Product catalog API |
 | [cart](src/cart) | Java 21 (Spring Boot) | DynamoDB | Shopping carts API |
-| [checkout](src/checkout) | Node.js 20 (NestJS) | ElastiCache (Redis) | Orchestrates checkout, hands the order to orders |
+| [checkout](src/checkout) | Node.js 20 (NestJS) | ElastiCache (Valkey) | Orchestrates checkout, hands the order to orders |
 | [orders](src/orders) | Java 21 (Spring Boot) | RDS PostgreSQL + SQS events | Orders API, publishes order events |
 
 `src/recommendations` is an API contract only; the UI ships a built-in stand-in.

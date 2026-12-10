@@ -1,0 +1,43 @@
+# Captured 2026-12-10 12:35 UTC from dev (eu-west-1)
+
+## ECS services (cluster retail-dev)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                 DescribeServices                                                                  |
++----------+----+----+------------+-----------------------------------+-----------------------------------------------------------------------------+
+|  catalog |  1 |  1 |  COMPLETED |  2026-12-10T16:05:33.475000+04:00 |  retail-dev-catalog:3    |
+|  cart    |  1 |  1 |  COMPLETED |  2026-12-10T16:05:33.457000+04:00 |  retail-dev-cart:3       |
+|  orders  |  1 |  1 |  COMPLETED |  2026-12-10T16:05:33.452000+04:00 |  retail-dev-orders:3     |
+|  checkout|  1 |  1 |  COMPLETED |  2026-12-10T16:08:24.188000+04:00 |  retail-dev-checkout:3   |
+|  ui      |  1 |  1 |  COMPLETED |  2026-12-10T16:10:44.234000+04:00 |  retail-dev-ui:3         |
++----------+----+----+------------+-----------------------------------+-----------------------------------------------------------------------------+
+
+## Public URL
+HTTP 200  https://dev.shop.margarita.c-loud.am/
+HTTP 200  https://dev.shop.margarita.c-loud.am/catalog
+
+## Images running (immutable release tags)
+<account>.dkr.ecr.eu-west-1.amazonaws.com/retail-store/ui:1.0.0
+
+## Order event received from SQS (retail-dev-orders-events)
+{"order":{"id":"ccb1072f-b72a-4922-bfe5-f699b3697261","orderItems":[{"productId":"d4edfedb-dbe9-4dd9-aae8-009489394955","quantity":1,"unitCost":0,"totalCost":190}]}}
+
+## Data stores
+-------------------------------------------------------------------
+|                       DescribeDBInstances                       |
++---------------------+-----------+---------+------------+--------+
+|  retail-dev-catalog |  mysql    |  8.4.11 |  available |  True  |
+|  retail-dev-orders  |  postgres |  17.9   |  available |  True  |
++---------------------+-----------+---------+------------+--------+
+----------------------------------------------------------------
+|                   DescribeReplicationGroups                  |
++----------------------+---------+------------+-------+--------+
+|  retail-dev-checkout |  valkey |  available |  True |  True  |
++----------------------+---------+------------+-------+--------+
+---------------------------
+|      DescribeTable      |
++-------------------------+
+|  retail-dev-carts       |
+|  ACTIVE                 |
+|  KMS                    |
+|  idx_global_customerId  |
++-------------------------+
