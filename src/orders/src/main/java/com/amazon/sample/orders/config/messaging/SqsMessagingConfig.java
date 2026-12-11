@@ -19,9 +19,7 @@
 package com.amazon.sample.orders.config.messaging;
 
 import com.amazon.sample.orders.messaging.sqs.SqsMessagingProvider;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.awspring.cloud.autoconfigure.sqs.SqsAutoConfiguration;
-import io.awspring.cloud.autoconfigure.sqs.SqsProperties;
+import tools.jackson.databind.json.JsonMapper;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,24 +35,20 @@ import software.amazon.awssdk.services.sqs.SqsAsyncClient;
   havingValue = "sqs"
 )
 @Slf4j
-public class SqsMessagingConfig extends SqsAutoConfiguration {
-
-  public SqsMessagingConfig(SqsProperties sqsProperties) {
-    super(sqsProperties);
-  }
+public class SqsMessagingConfig {
 
   @Value("${retail.orders.messaging.sqs.topic}")
   private String messageQueueTopic;
 
   @Bean
-  public SqsAsyncClient sqsQueue() {
+  public SqsAsyncClient sqsAsyncClient() {
     return SqsAsyncClient.builder().build();
   }
 
   @Bean
   public SqsMessagingProvider messagingProvider(
     SqsAsyncClient amazonSqs,
-    ObjectMapper mapper
+    JsonMapper mapper
   ) {
     log.info("Creating SQS messaging provider");
 
