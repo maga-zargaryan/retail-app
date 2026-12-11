@@ -10,6 +10,33 @@ repositories, one per layer.
 Based on the [AWS Containers Retail Sample](https://github.com/aws-containers/retail-store-sample-app)
 (MIT-0); see [LICENSE](LICENSE) and each service's `ATTRIBUTION.md`.
 
+## How the projects link
+
+Four repositories, applied in this order. Each one hands its outputs to the next through **SSM Parameter Store** (`/retail-store/...`), never through another repo's Terraform state. Images travel through **ECR**; the version that runs is chosen in retail-infra.
+
+```mermaid
+flowchart LR
+  B["retail-bootstrap<br/>state bucket · CI roles · GitHub settings · DNS zone"]
+  P["retail-platform-infra<br/>ECR · VPC · endpoints · KMS · certificate"]
+  A["retail-app<br/>5 services · tests · scans · images"]
+  I["retail-infra<br/>ECS · databases · queue · ALB · alarms"]
+  B -- "SSM: zone, boundary<br/>OIDC roles" --> P
+  B -- "OIDC release role" --> A
+  P -- "SSM: VPC, subnets, KMS, cert" --> I
+  P -- "ECR repositories" --> A
+  A -- "image svc:X.Y.Z<br/>(tag svc/vX.Y.Z)" --> I
+  style A stroke-width:4px
+```
+
+| Repository | Gives | Takes |
+|---|---|---|
+| [retail-bootstrap](https://github.com/maga-zargaryan/retail-bootstrap) | state bucket, CI roles (OIDC), GitHub environments, `/retail-store/route53_*` | nothing (applied by an admin, locally) |
+| [retail-platform-infra](https://github.com/maga-zargaryan/retail-platform-infra) | ECR repos, `/retail-store/<env>/*` (VPC, subnets, KMS, certificate) | bootstrap roles and zone |
+| [retail-app](https://github.com/maga-zargaryan/retail-app) | images `retail-store/<svc>:X.Y.Z` in ECR | ECR repos, release role |
+| [retail-infra](https://github.com/maga-zargaryan/retail-infra) | the running shop at `dev.shop.margarita.c-loud.am` | everything above, and `service_versions` picks the images |
+
+Full guide with every diagram: [retail-app/docs](https://github.com/maga-zargaryan/retail-app/tree/main/docs) · one-page [cheat sheet](https://github.com/maga-zargaryan/retail-app/blob/main/docs/cheatsheet.md).
+
 ## Documentation
 
 Full project documentation is in [docs/](docs/README.md): architecture, delivery,
