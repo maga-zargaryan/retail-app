@@ -31,7 +31,7 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.listener.RabbitListenerEndpointRegistrar;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.rabbitmq.autoconfigure.RabbitAutoConfiguration;
-import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
+import org.springframework.context.annotation.Import;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -44,7 +44,7 @@ import org.springframework.messaging.handler.annotation.support.MessageHandlerMe
 @Configuration
 @Slf4j
 @EnableConfigurationProperties(RabbitMQProperties.class)
-@ImportAutoConfiguration(RabbitAutoConfiguration.class)
+@Import(RabbitAutoConfiguration.class)
 @ConditionalOnProperty(
   prefix = MessagingProperties.PREFIX,
   name = "provider",
