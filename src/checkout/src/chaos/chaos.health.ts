@@ -18,28 +18,25 @@
 
 import { Injectable } from '@nestjs/common';
 import {
-  HealthIndicator,
   HealthIndicatorResult,
-  HealthCheckError,
+  HealthIndicatorService,
 } from '@nestjs/terminus';
 import { ChaosService } from './chaos.service';
 
 @Injectable()
-export class ChaosHealthIndicator extends HealthIndicator {
-  constructor(private chaosService: ChaosService) {
-    super();
-  }
+export class ChaosHealthIndicator {
+  constructor(
+    private readonly chaosService: ChaosService,
+    private readonly healthIndicatorService: HealthIndicatorService,
+  ) {}
 
   async isHealthy(key: string = 'chaos'): Promise<HealthIndicatorResult> {
-    const isHealthy = this.chaosService.isSystemHealthy();
+    const indicator = this.healthIndicatorService.check(key);
 
-    if (!isHealthy) {
-      throw new HealthCheckError(
-        'Chaos check failed',
-        this.getStatus(key, false, { reason: 'Chaos failure enabled' }),
-      );
+    if (!this.chaosService.isSystemHealthy()) {
+      return indicator.down({ reason: 'Chaos failure enabled' });
     }
 
-    return this.getStatus(key, true);
+    return indicator.up();
   }
 }
