@@ -1,0 +1,60 @@
+# Dev test of release 1.1.0 — 2026-12-11 08:29 UTC
+# Site: https://dev.shop.margarita.c-loud.am
+
+## ECS services (cluster retail-dev)
+-------------------------------------------------
+|               DescribeServices                |
++---------+-------------+----------+------------+
+| desired |   rollout   | running  |  service   |
++---------+-------------+----------+------------+
+|  1      |  COMPLETED  |  1       |  ui        |
+|  1      |  COMPLETED  |  1       |  catalog   |
+|  1      |  COMPLETED  |  1       |  cart      |
+|  1      |  COMPLETED  |  1       |  checkout  |
+|  1      |  COMPLETED  |  1       |  orders    |
++---------+-------------+----------+------------+
+
+## Images running
+retail-store/ui:1.1.0
+retail-store/catalog:1.1.0
+retail-store/cart:1.1.0
+retail-store/checkout:1.1.0
+retail-store/orders:1.1.0
+
+## HTTPS and certificate
+SSL connection using TLSv1.3 / AEAD-AES128-GCM-SHA256 / [blank] / UNDEF
+subject: CN=dev.shop.margarita.c-loud.am
+expire date: Jun 27 07:57:46 2027 GMT
+issuer: C=US; O=Amazon; CN=Amazon RSA 2048 S22
+HTTP/2 200 
+
+## Endpoints
+/ 200
+/catalog 200
+/cart 200
+
+## Order 4a164a18-a146-40a4-b55f-36f23be9aa4a — event received from SQS (retail-dev-orders-events)
+
+## Data stores
+-------------------------------------------------------------------------
+|                          DescribeDBInstances                          |
++---------------------+------------+-----------+------------+-----------+
+|         db          | encrypted  |  engine   |  status    |  version  |
++---------------------+------------+-----------+------------+-----------+
+|  retail-dev-catalog |  True      |  mysql    |  available |  8.4.11   |
+|  retail-dev-orders  |  True      |  postgres |  available |  17.9     |
++---------------------+------------+-----------+------------+-----------+
+--------------------------------------------------------
+|               DescribeReplicationGroups              |
++--------+-----------------------+------------+--------+
+| atRest |         cache         |  status    |  tls   |
++--------+-----------------------+------------+--------+
+|  True  |  retail-dev-checkout  |  available |  True  |
++--------+-----------------------+------------+--------+
+---------------------------------------
+|            DescribeTable            |
++-----+----------+--------------------+
+| sse | status   |       table        |
++-----+----------+--------------------+
+|  KMS|  ACTIVE  |  retail-dev-carts  |
++-----+----------+--------------------+

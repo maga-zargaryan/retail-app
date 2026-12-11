@@ -1,5 +1,7 @@
 # Proof: running on AWS (dev)
 
+> **Latest:** [release 1.1.0 user experience walkthrough](dev-1.1.0/README.md), 7 screenshots with the domain visible, 2026-12-11.
+
 Captured on **2026-12-10** from a fresh dev deployment (deploy → test → destroy).
 
 ## The shop, live at `https://dev.shop.margarita.c-loud.am`
