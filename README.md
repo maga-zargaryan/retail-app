@@ -10,8 +10,6 @@ repositories, one per layer.
 Based on the [AWS Containers Retail Sample](https://github.com/aws-containers/retail-store-sample-app)
 (MIT-0); see [LICENSE](LICENSE) and each service's `ATTRIBUTION.md`.
 
-> 📘 **New here? Read the [complete guide](docs/GUIDE.md)**: the app, AWS services, pipelines, image tags, deployment, prod promotion and tools, with diagrams.
-
 ## How the projects link
 
 Four repositories, applied in this order. Each one hands its outputs to the next through **SSM Parameter Store** (`/retail-store/...`), never through another repo's Terraform state. Images travel through **ECR**; the version that runs is chosen in retail-infra.
