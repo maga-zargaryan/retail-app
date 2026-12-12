@@ -1882,7 +1882,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/core@npm:2.11.0, @opentelemetry/core@npm:^2.0.0":
+"@opentelemetry/core@npm:2.11.0":
   version: 2.11.0
   resolution: "@opentelemetry/core@npm:2.11.0"
   dependencies:
@@ -2685,19 +2685,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/resource-detector-aws@npm:^2.22.0":
-  version: 2.22.0
-  resolution: "@opentelemetry/resource-detector-aws@npm:2.22.0"
-  dependencies:
-    "@opentelemetry/core": "npm:^2.0.0"
-    "@opentelemetry/resources": "npm:^2.0.0"
-    "@opentelemetry/semantic-conventions": "npm:^1.27.0"
-  peerDependencies:
-    "@opentelemetry/api": ^1.0.0
-  checksum: 10c0/b685752b9b17ea16d4b40b34a638b51b6a0bede28597975abe320e0f5fd7cbb8e75d0fbd48cd64d105ffab3305e8a79894a483289b12167dc007a4cdb4592bb2
-  languageName: node
-  linkType: hard
-
 "@opentelemetry/resource-detector-aws@npm:^3.1.0":
   version: 3.1.0
   resolution: "@opentelemetry/resource-detector-aws@npm:3.1.0"
@@ -2708,6 +2695,19 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ^1.10.0
   checksum: 10c0/41ad83c21475530eb393280841ee5414427801595a3c9f9409cc232b349aa4f046b0eafc2c1fd91c2edc47fb6a097b8f89fb88fac2ad77ea207485790a44e169
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/resource-detector-aws@npm:^3.2.1":
+  version: 3.2.1
+  resolution: "@opentelemetry/resource-detector-aws@npm:3.2.1"
+  dependencies:
+    "@opentelemetry/core": "npm:^3.0.0"
+    "@opentelemetry/resources": "npm:^3.0.0"
+    "@opentelemetry/semantic-conventions": "npm:^1.27.0"
+  peerDependencies:
+    "@opentelemetry/api": ^1.10.0
+  checksum: 10c0/7f2c2ac8266cf0f4ffedf822bc499e3d920d3a8bd862128d640e67b4e8ab0e227d703a705299fbec5cc04f825027af011ea514c08678278ce0219c14d5d1ceff
   languageName: node
   linkType: hard
 
@@ -2749,7 +2749,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/resources@npm:2.11.0, @opentelemetry/resources@npm:^2.0.0":
+"@opentelemetry/resources@npm:2.11.0":
   version: 2.11.0
   resolution: "@opentelemetry/resources@npm:2.11.0"
   dependencies:
@@ -4731,7 +4731,7 @@ __metadata:
     "@opentelemetry/core": "npm:^3.1.2"
     "@opentelemetry/exporter-trace-otlp-http": "npm:^0.301.2"
     "@opentelemetry/id-generator-aws-xray": "npm:^2.1.0"
-    "@opentelemetry/resource-detector-aws": "npm:^2.22.0"
+    "@opentelemetry/resource-detector-aws": "npm:^3.2.1"
     "@opentelemetry/sdk-node": "npm:^0.301.2"
     "@prometheus-io/client": "npm:^0.16.1"
     "@types/express": "npm:^5.0.6"

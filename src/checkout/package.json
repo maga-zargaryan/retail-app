@@ -33,7 +33,7 @@
     "@opentelemetry/core": "^3.1.2",
     "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
     "@opentelemetry/id-generator-aws-xray": "^2.1.0",
-    "@opentelemetry/resource-detector-aws": "^2.22.0",
+    "@opentelemetry/resource-detector-aws": "^3.2.1",
     "@opentelemetry/sdk-node": "^0.301.2",
     "@prometheus-io/client": "^0.16.1",
     "@willsoto/nestjs-prometheus": "^7.0.0",
