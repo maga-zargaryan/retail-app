@@ -32,7 +32,7 @@
     "@opentelemetry/auto-instrumentations-node": "^0.83.1",
     "@opentelemetry/core": "^3.1.2",
     "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
-    "@opentelemetry/id-generator-aws-xray": "^2.1.0",
+    "@opentelemetry/id-generator-aws-xray": "^3.0.1",
     "@opentelemetry/resource-detector-aws": "^2.22.0",
     "@opentelemetry/sdk-node": "^0.301.2",
     "@prometheus-io/client": "^0.16.1",
